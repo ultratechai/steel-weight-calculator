@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steel Weight Calculator — IPE, HEA, HEB, UPN profiles and plates</title>
+<meta name="description" content="Free steel weight calculator: IPE, HEA, HEB, UPN beams by length and quantity, plus plates and flat bars. Build a quick list and total tonnage.">
+<link rel="canonical" href="https://ultratechai.github.io/steel-weight-calculator/">
+<script defer src="https://ultratechai.net/t/s.js"></script>
+<style>body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#f4f6f9;color:#16202c}main{max-width:820px;margin:0 auto;padding:22px 16px}h1{font-size:1.6rem;line-height:1.25}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #16202c14;margin:14px 0}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end}label{font-weight:600;font-size:.9rem}select,input{width:100%;box-sizing:border-box;font-size:1rem;padding:9px;border:1px solid #c9d3df;border-radius:9px}button{font:inherit;font-weight:700;background:#1f5fbf;color:#fff;border:0;border-radius:9px;padding:10px 16px;cursor:pointer}table{width:100%;border-collapse:collapse;font-size:.95rem}td,th{padding:7px;border-bottom:1px solid #e6ebf1;text-align:left}td.n,th.n{text-align:right}.tot{font-size:1.4rem;font-weight:800;color:#1f5fbf}.cta{display:inline-block;background:#16202c;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700}small{color:#5b6573}.x{background:none;color:#b42318;padding:2px 8px}</style></head>
+<body><main><h1>Steel weight calculator</h1>
+<p>Add beams or plates to the list and get the total weight. Nominal weights of European hot-rolled sections; steel density 7850 kg/m³. Check final quantities against your supplier's tables.</p>
+<div class="card"><b>Profile</b><div class="row">
+<div><label>Type</label><select id="t"></select></div><div><label>Size</label><select id="s"></select></div>
+<div><label>Length (m)</label><input id="L" type="number" min="0" step="0.01" value="6"></div><div><label>Qty</label><input id="q" type="number" min="1" value="1"></div>
+<div><button onclick="addP()">Add</button></div></div></div>
+<div class="card"><b>Plate / flat bar</b><div class="row">
+<div><label>Thickness (mm)</label><input id="pt" type="number" min="0" value="10"></div><div><label>Width (mm)</label><input id="pw" type="number" min="0" value="200"></div>
+<div><label>Length (mm)</label><input id="pl" type="number" min="0" value="300"></div><div><label>Qty</label><input id="pq" type="number" min="1" value="4"></div>
+<div><button onclick="addPl()">Add</button></div></div></div>
+<div class="card"><table><thead><tr><th>Item</th><th class="n">kg/m</th><th class="n">Qty</th><th class="n">Weight, kg</th><th></th></tr></thead><tbody id="b"></tbody></table>
+<p>Total: <span class="tot" id="T">0 kg</span> <button onclick="csv()" style="float:right">Download CSV</button></p></div>
+<div class="card"><p><b>Have a Tekla, Revit or Advance Steel model?</b> Get the full material take-off from an IFC file instead of typing it.</p><a class="cta" href="https://ultratechai.net/steelflow/ifc-to-excel/?utm_source=github&utm_medium=tool&utm_campaign=weight">Free IFC → Excel (SteelFlow)</a></div>
+<p><small>Made by <a href="https://ultratechai.net">UltraTechAI OÜ</a> (Estonia, EU) · <a href="https://github.com/ultratechai/steel-weight-calculator">Source</a> · <a href="https://ultratechai.net/privacy/">Privacy &amp; cookies</a> · MIT License · Nominal values, for estimating.</small></p>
+</main><script>
+const P={IPE:{80:6.0,100:8.1,120:10.4,140:12.9,160:15.8,180:18.8,200:22.4,220:26.2,240:30.7,270:36.1,300:42.2,330:49.1,360:57.1,400:66.3,450:77.6,500:90.7,550:106,600:122},
+HEA:{100:16.7,120:19.9,140:24.7,160:30.4,180:35.5,200:42.3,220:50.5,240:60.3,260:68.2,280:76.4,300:88.3,320:97.6,340:105,360:112,400:125,450:140,500:155,550:166,600:178},
+HEB:{100:20.4,120:26.7,140:33.7,160:42.6,180:51.2,200:61.3,220:71.5,240:83.2,260:93.0,280:103,300:117,320:127,340:134,360:142,400:155,450:171,500:187,550:199,600:212},
+UPN:{80:8.64,100:10.6,120:13.4,140:16.0,160:18.8,180:22.0,200:25.3,220:29.4,240:33.2,260:37.9,280:41.8,300:46.2}};
+const g=i=>document.getElementById(i),R=[];
+g('t').innerHTML=Object.keys(P).map(k=>'<option>'+k+'</option>').join('');function fs(){g('s').innerHTML=Object.keys(P[g('t').value]).map(k=>'<option>'+k+'</option>').join('')}g('t').onchange=fs;fs();
+function addP(){const t=g('t').value,s=g('s').value,m=P[t][s],L=+g('L').value,q=+g('q').value||1;R.push([t+' '+s+' × '+L+' m',m,q,m*L*q]);draw()}
+function addPl(){const t=+g('pt').value,w=+g('pw').value,l=+g('pl').value,q=+g('pq').value||1,kg=t*w*l*7.85e-6;R.push(['PL '+t+'×'+w+'×'+l+' mm','',q,kg*q]);draw()}
+function draw(){g('b').innerHTML=R.map((r,i)=>'<tr><td>'+r[0]+'</td><td class=n>'+r[1]+'</td><td class=n>'+r[2]+'</td><td class=n>'+r[3].toFixed(1)+'</td><td><button class=x onclick="R.splice('+i+',1);draw()">×</button></td></tr>').join('');const s=R.reduce((a,r)=>a+r[3],0);g('T').textContent=s>=1000?(s/1000).toFixed(3)+' t':s.toFixed(1)+' kg'}
+function csv(){const t='Item;kg/m;Qty;Weight kg\n'+R.map(r=>[r[0],r[1],r[2],r[3].toFixed(2)].join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='steel-weight.csv';a.click()}
+</script></body></html>
