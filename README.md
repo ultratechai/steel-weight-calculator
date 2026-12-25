@@ -8,4 +8,4 @@ Made by [UltraTechAI OÜ](https://ultratechai.net) (Estonia, EU), the team behin
 
 License: MIT
 
-Privacy: the live page loads a cookieless visit counter from ultratechai.net (`/t/s.js`: page path, referrer and UTM tags; no cookies, no local storage). The calculation itself runs only in your browser.
+Privacy: the live page loads a cookieless visit counter from ultratechai.net (`/t/s.js`: page path, referrer, UTM tags and whether the visit lasted over 10 seconds or scrolled past half the page; no cookies, no local storage). The calculation itself runs only in your browser.
