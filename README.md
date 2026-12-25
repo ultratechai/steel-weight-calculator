@@ -7,3 +7,5 @@ Free calculator for structural steel: IPE, HEA, HEB, UPN beams (nominal kg/m, EN
 Made by [UltraTechAI OÜ](https://ultratechai.net) (Estonia, EU), the team behind [SteelFlow](https://ultratechai.net/steelflow/). Nominal values for estimating; check against your supplier tables.
 
 License: MIT
+
+Privacy: the live page loads a cookieless visit counter from ultratechai.net (`/t/s.js`: page path, referrer and UTM tags; no cookies, no local storage). The calculation itself runs only in your browser.
